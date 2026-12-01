@@ -3,65 +3,71 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>John Rey Elicana | Portfolio</title>
-<meta name="description" content="Portfolio of John Rey Elicana, a 3rd year BS Information Technology student at Filamer Christian University." />
+<title>John Rey Elicana | Aspiring Junior Software Engineer</title>
+<meta name="description" content="Career portfolio of John Rey Elicana, a 3rd year BS Information Technology student at Filamer Christian University and aspiring Junior Software Engineer." />
 <style>
   :root {
     --bg: #0a0d14;
     --surface: #111622;
-    --surface-2: #171d2c;
     --line: #232b3d;
     --ink: #eef1f7;
     --muted: #949cb0;
     --accent: #5b8cff;
     --accent-2: #38d4c4;
+    --warn: #fbbf24;
     --sans: "Geist", system-ui, sans-serif;
     --mono: "Geist Mono", ui-monospace, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
-  button { font: inherit; color: inherit; cursor: pointer; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip:focus { position: fixed; top: 12px; left: 12px; width: auto; height: auto; clip: auto; z-index: 50; background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
   .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fill { color: var(--warn); border-bottom: 1px dashed var(--warn); }
 
   header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
-  .nav ul { display: flex; gap: 28px; list-style: none; }
+  .logo { font-weight: 700; font-size: 18px; }
+  .nav ul { display: flex; gap: 24px; list-style: none; }
   .nav ul a { font-size: 14px; color: var(--muted); transition: color .2s; }
   .nav ul a:hover { color: var(--ink); }
 
-  .hero { position: relative; padding: 96px 0 88px; overflow: hidden; }
+  .hero { position: relative; padding: 88px 0 80px; overflow: hidden; }
   .hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, #5b8cff33, transparent 65%); pointer-events: none; }
   .hero-grid { position: relative; display: flex; flex-direction: column-reverse; gap: 48px; align-items: center; }
   .hero-text { flex: 1; }
   .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px #34d39922; }
-  .hero h1 { font-size: clamp(40px, 6.5vw, 72px); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; margin: 22px 0 10px; text-wrap: balance; }
-  .role { font-size: clamp(20px, 2.6vw, 26px); font-weight: 600; color: var(--ink); }
-  .tagline { font-size: 17px; color: var(--muted); max-width: 54ch; margin-top: 16px; text-wrap: pretty; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-size: 15px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); transition: transform .2s, border-color .2s, background .2s; }
+  .hero h1 { font-size: clamp(40px, 6.5vw, 68px); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; margin: 22px 0 12px; text-wrap: balance; }
+  .role { font-size: clamp(19px, 2.4vw, 24px); font-weight: 600; }
+  .tagline { font-size: 17px; color: var(--muted); max-width: 56ch; margin-top: 14px; text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-size: 15px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); transition: transform .2s, border-color .2s, background .2s; }
+  .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
   .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn.primary:hover { background: #4a7bf0; }
+  .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
   .avatar { width: 220px; height: 220px; flex-shrink: 0; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
-  .avatar div { width: 100%; height: 100%; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-size: 72px; font-weight: 700; letter-spacing: -.04em; overflow: hidden; }
+  .avatar div { width: 100%; height: 100%; border-radius: 50%; background: var(--surface); overflow: hidden; }
   .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
 
-  .stats { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; }
+  .stats { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 60px; }
   .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
   .stat b { display: block; font-size: 28px; font-weight: 700; line-height: 1.1; }
   .stat span { font-size: 14px; color: var(--muted); }
 
   section { padding: 88px 0; }
-  .sec-title { text-align: center; margin-bottom: 48px; }
-  .sec-title h2 { font-size: clamp(30px, 4.5vw, 42px); font-weight: 700; letter-spacing: -.02em; }
-  .sec-title .bar { width: 56px; height: 4px; border-radius: 4px; margin: 14px auto 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .sec-title { text-align: center; margin-bottom: 44px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
+  .sec-title h2 { font-size: clamp(30px, 4.5vw, 42px); font-weight: 700; letter-spacing: -.02em; margin-top: 6px; }
+  .sec-title p { color: var(--muted); max-width: 60ch; margin: 12px auto 0; text-wrap: pretty; }
   .alt { background: #0d111a; border-block: 1px solid var(--line); }
 
   .about { display: grid; gap: 32px; }
@@ -69,55 +75,90 @@
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
   .card h3 { font-size: 18px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
   .icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #5b8cff1f; color: var(--accent); flex-shrink: 0; }
-  details { border-top: 1px solid var(--line); }
-  details:first-of-type { border-top: 0; }
-  summary { list-style: none; cursor: pointer; padding: 14px 0; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-  summary::-webkit-details-marker { display: none; }
-  summary .chev { transition: transform .2s; color: var(--muted); flex-shrink: 0; }
-  details[open] summary .chev { transform: rotate(180deg); }
-  summary b { display: block; font-weight: 600; font-size: 15px; }
-  summary small { color: var(--muted); font-size: 13px; }
-  .detail-body { padding: 0 0 16px; color: var(--muted); font-size: 14px; }
-  .co { color: var(--ink); }
+  .edu { list-style: none; display: grid; gap: 14px; }
+  .edu li { border-left: 2px solid var(--line); padding-left: 14px; }
+  .edu b { display: block; font-weight: 600; }
+  .edu span { color: var(--muted); font-size: 14px; }
   .yr { font-family: var(--mono); font-size: 12px; color: var(--accent-2); }
 
-  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; list-style: none; }
-  .skills li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-align: center; font-weight: 500; font-size: 15px; transition: border-color .2s, transform .2s; }
-  .skills li:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .skill-group { margin-bottom: 36px; }
-  .skill-group h3 { font-size: 15px; font-weight: 600; color: var(--muted); margin-bottom: 14px; text-transform: uppercase; letter-spacing: .08em; font-family: var(--mono); font-size: 12px; }
+  .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; margin-bottom: 32px; font-size: 14px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .matrix { display: grid; gap: 16px; }
+  .matrix .card h3 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 8px; }
+  .skill-list { list-style: none; }
+  .skill-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-weight: 500; }
+  .skill-list li:first-child { border-top: 0; }
+  .tier { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; border: 1px solid; }
+  .t-pro { color: #7ee2d6; background: #38d4c41a; border-color: #38d4c44d; }
+  .t-fam { color: #9db8ff; background: #5b8cff1a; border-color: #5b8cff4d; }
+  .t-lrn { color: #c4cad6; background: #94a3b81a; border-color: #94a3b84d; }
 
-  .projects { display: grid; gap: 24px; list-style: none; }
-  .project { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, border-color .25s, box-shadow .25s; }
-  .project:hover { transform: translateY(-4px); border-color: #5b8cff80; box-shadow: 0 24px 48px -24px #5b8cff40; }
-  .thumb { aspect-ratio: 16 / 9; display: grid; place-items: center; position: relative; }
-  .thumb svg { width: 64px; height: 64px; color: #fff; opacity: .95; }
-  .th1 { background: linear-gradient(135deg, #1e3a8a, #5b8cff); }
-  .th2 { background: linear-gradient(135deg, #134e4a, #38d4c4); }
-  .th3 { background: linear-gradient(135deg, #312e81, #8b7cf6); }
-  .th4 { background: linear-gradient(135deg, #1e293b, #64748b); }
-  .p-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
-  .project h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
-  .project p { color: var(--muted); font-size: 15px; flex: 1; }
-  .tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; list-style: none; }
+  .case { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; margin-bottom: 28px; }
+  .case-head { padding: 28px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
+  .case-head h3 { font-size: clamp(22px, 3vw, 28px); letter-spacing: -.01em; }
+  .case-head p { color: var(--muted); max-width: 62ch; }
+  .tech { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 12px; }
   .tech li { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: #5b8cff1a; color: #9db8ff; border: 1px solid #5b8cff33; }
-  .p-links { display: flex; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
-  .p-link { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--text, #fff); transition: border-color .2s, background .2s; }
+  .case-grid { display: grid; }
+  .case-block { padding: 24px 28px; border-top: 1px solid var(--line); }
+  .case-block:first-child { border-top: 0; }
+  .case-block h4 { display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 10px; }
+  .case-block h4 .num { font-family: var(--mono); font-size: 12px; color: var(--accent-2); }
+  .case-block p, .case-block li { color: var(--muted); font-size: 15px; }
+  .case-block ul { padding-left: 18px; display: grid; gap: 6px; }
+  .case-block .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; list-style: none; margin: 4px 0 16px; padding: 0; }
+  .case-block .flow li { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .flow li > span, .flow li:first-child { background: #0a0d14; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  .flow li + li::before { content: "\2192"; color: var(--accent); }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .metric { background: #0a0d14; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .metric b { display: block; font-size: 20px; }
+  .metric span { font-size: 13px; color: var(--muted); }
+
+  .p-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .p-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; border: 1px solid var(--line); transition: border-color .2s, background .2s; }
   .p-link svg { width: 16px; height: 16px; }
   .p-link:hover { border-color: var(--accent); background: #5b8cff14; }
-  .p-link.demo { background: #5b8cff; border-color: #5b8cff; color: #fff; }
-  .p-link.demo:hover { background: #4a7af0; }
-  .p-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .p-link.demo { background: var(--accent); border-color: var(--accent); color: #fff; }
   .p-link[aria-disabled="true"] { opacity: .45; pointer-events: none; }
 
-  .contact-grid { display: grid; gap: 16px; max-width: 720px; margin: 0 auto; }
-  .contact-card { display: flex; align-items: center; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; transition: border-color .2s; }
-  .contact-card:hover { border-color: var(--accent); }
+  .more { display: grid; gap: 16px; list-style: none; margin-top: 12px; }
+  .more li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .more h4 { font-size: 17px; }
+  .more p { color: var(--muted); font-size: 15px; flex: 1; }
+  .sub { font-size: 18px; font-weight: 600; margin-top: 40px; }
+
+  .tabs { display: flex; gap: 6px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; width: fit-content; margin: 0 auto 20px; flex-wrap: wrap; justify-content: center; }
+  .tab { background: none; border: 0; padding: 9px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .tab[aria-selected="true"] { background: var(--accent); color: #fff; }
+  .doc-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; max-width: 820px; margin: 0 auto 12px; font-size: 14px; color: var(--muted); }
+  .doc { max-width: 820px; margin: 0 auto; background: #fbfbfd; color: #1a1f2b; border-radius: 14px; padding: clamp(24px, 5vw, 48px); box-shadow: 0 30px 60px -30px #000; font-size: 15px; line-height: 1.6; max-height: 640px; overflow: auto; }
+  .doc h3 { font-size: 24px; letter-spacing: -.01em; }
+  .doc h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #2f5bd3; margin: 20px 0 6px; }
+  .doc h5 { font-size: 15px; margin: 14px 0 4px; }
+  .doc p { margin-bottom: 10px; }
+  .doc ul, .doc ol { padding-left: 20px; margin-bottom: 10px; }
+  .doc li { margin-bottom: 4px; }
+  .doc .muted { color: #4a5263; }
+  .doc .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .doc code { font-family: var(--mono); font-size: 13px; background: #eef1f7; padding: 1px 6px; border-radius: 4px; }
+  .doc pre { font-family: var(--mono); font-size: 13px; background: #111622; color: #e6e9f0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin-bottom: 10px; }
+  .doc table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 14px; }
+  .doc th, .doc td { text-align: left; padding: 8px; border-bottom: 1px solid #dde1ea; vertical-align: top; }
+  .doc .fill { color: #b45309; border-color: #b45309; }
+
+  .contact { display: grid; gap: 24px; max-width: 960px; margin: 0 auto; }
+  .contact-side { display: flex; flex-direction: column; gap: 14px; }
+  .contact-card { display: flex; align-items: center; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; transition: border-color .2s; }
+  a.contact-card:hover { border-color: var(--accent); }
   .contact-card .label { font-size: 13px; color: var(--muted); }
   .contact-card .val { font-weight: 600; overflow-wrap: anywhere; }
-  .contact-intro { text-align: center; color: var(--muted); max-width: 52ch; margin: -24px auto 36px; }
-  .copy-row { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; }
-  .copied { font-size: 13px; color: var(--accent-2); }
+  form.card { display: grid; gap: 14px; }
+  label { font-size: 14px; font-weight: 500; display: grid; gap: 6px; }
+  input, textarea { background: #0a0d14; border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; font-size: 15px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px #5b8cff33; }
+  textarea { min-height: 130px; resize: vertical; }
+  .form-note { font-size: 13px; color: var(--muted); }
 
   footer { border-top: 1px solid var(--line); padding: 28px 0; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--muted); }
@@ -126,176 +167,382 @@
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
+  @media (max-width: 760px) { .nav ul { display: none; } }
   @media (max-width: 640px) {
-    .nav ul { display: none; }
     .stats { grid-template-columns: 1fr; }
     .avatar { width: 160px; height: 160px; }
-    .avatar div { font-size: 52px; }
   }
   @media (min-width: 700px) {
-    .projects { grid-template-columns: repeat(2, 1fr); }
-    .contact-grid { grid-template-columns: 1fr 1fr; }
+    .matrix { grid-template-columns: repeat(2, 1fr); }
+    .case-grid { grid-template-columns: 1fr 1fr; }
+    .case-block:nth-child(2) { border-top: 0; }
+    .case-block:nth-child(odd) { border-right: 1px solid var(--line); }
+    .more { grid-template-columns: 1fr 1fr; }
+    .contact { grid-template-columns: 1fr 1.3fr; }
   }
   @media (min-width: 860px) {
     .hero-grid { flex-direction: row; }
     .about { grid-template-columns: 1.2fr 1fr; align-items: start; }
-  }
-  @media (min-width: 1000px) {
-    .projects { grid-template-columns: repeat(3, 1fr); }
+    .case-head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
   }
 </style>
 </head>
 <body>
-  <a href="#main" class="sr-only">Skip to content</a>
+  <a href="#main" class="sr-only skip">Skip to content</a>
   <header>
     <nav class="wrap nav" aria-label="Primary">
       <a href="#top" class="logo">John Rey<span class="grad">.</span></a>
       <ul>
-        <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#documents">Documents</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
+    <!-- 1. Hero & Professional Positioning -->
     <div class="wrap hero" id="top">
       <div class="hero-grid">
         <div class="hero-text">
           <span class="pill reveal"><span class="dot" aria-hidden="true"></span>Open to internships &amp; OJT</span>
-          <h1 class="reveal">Hi, I&apos;m <span class="grad">John Rey Elicana</span></h1>
-          <p class="role reveal">BSIT Student &amp; Aspiring Developer</p>
-          <p class="tagline reveal">I build practical softwares. I&apos;m passionate about web development, computer vision, and creating clean, user-friendly applications that solve real problems.</p>
+          <h1 class="reveal"><span class="grad">John Rey Elicana</span></h1>
+          <p class="role reveal">Aspiring Junior Software Engineer</p>
+          <p class="tagline reveal">I build practical software, from computer-vision tools to database-driven web systems, that solves real problems for schools and small businesses.</p>
           <div class="actions reveal">
-            <a href="#projects" class="btn primary">View my projects</a>
-            <a href="#contact" class="btn">Get in touch</a>
+            <a href="./JohnRey-Elicana-Resume.pdf" download class="btn primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download Resume (PDF)
+            </a>
+            <a class="btn" data-social="linkedin" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn
+            </a>
+            <a class="btn" data-social="github" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub
+            </a>
           </div>
         </div>
         <div class="avatar reveal"><div><img src="./img/john-rey.jpeg" alt="Portrait of John Rey Elicana in a navy suit" width="575" height="1024"></div></div>
       </div>
       <div class="stats reveal" role="list">
         <div class="stat" role="listitem"><b>3rd Year</b><span>BS Information Technology</span></div>
-        <div class="stat" role="listitem"><b>5+</b><span>Academic projects</span></div>
-        <div class="stat" role="listitem"><b>6+</b><span>Languages &amp; tools</span></div>
+        <div class="stat" role="listitem"><b>4</b><span>Academic projects shipped</span></div>
+        <div class="stat" role="listitem"><b>12</b><span>Languages, libraries &amp; tools</span></div>
       </div>
     </div>
 
     <section id="about" class="alt" aria-labelledby="about-title">
       <div class="wrap">
-        <div class="sec-title reveal"><h2 id="about-title">About Me</h2><div class="bar"></div></div>
+        <div class="sec-title reveal"><span class="eyebrow">About</span><h2 id="about-title">Who I Am</h2></div>
         <div class="about">
           <div class="bio reveal">
-            <p>I&apos;m a 3rd year Bachelor of Science in Information Technology student at Filamer Christian University with a love for turning ideas into working applications.</p>
-            <p>Through my coursework and projects, I&apos;ve built experience in web development, database management, computer vision, and UI/UX design.</p>
-            <p>I&apos;m a fast learner who works well in teams, and I&apos;m eager to apply what I&apos;ve learned in a real-world environment through an internship or OJT.</p>
+            <p>I&apos;m a 3rd year Bachelor of Science in Information Technology student at Filamer Christian University. I enjoy turning ideas into working applications and explaining how they work.</p>
+            <p>My coursework and projects cover web development, database management, computer vision, and UI/UX design.</p>
+            <p>I learn fast, work well in teams, and want to apply these skills in a real environment through an internship or OJT.</p>
           </div>
-          <div class="card reveal" id="education">
-            <h3><span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>Education Background</h3>
-            <details open>
-              <summary><span><b>BS Information Technology</b><small>Click to view details</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-              <div class="detail-body"><span class="co">Filamer Christian University</span><br />3rd Year Student<br /><span class="yr">2024 — Present</span></div>
-            </details>
-            <details>
-              <summary><span><b>Senior High School</b><small>Click to view details</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-              <div class="detail-body"><span class="co">Colegio De La Purisima Conception</span><br /><span class="yr">2022 — 2024</span></div>
-            </details>
+          <div class="card reveal">
+            <h3><span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>Education</h3>
+            <ul class="edu">
+              <li><b>BS Information Technology</b><span>Filamer Christian University</span><br /><span class="yr">2024 - Present</span></li>
+              <li><b>Senior High School</b><span>Colegio De La Purisima Conception</span><br /><span class="yr">2022 - 2024</span></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 2. Curated Skills Matrix -->
     <section id="skills" aria-labelledby="skills-title">
       <div class="wrap">
-        <div class="sec-title reveal"><h2 id="skills-title">Skills</h2><div class="bar"></div></div>
-        <div class="skill-group reveal">
-          <h3>Programming</h3>
-          <ul class="skills"><li>HTML &amp; CSS</li><li>JavaScript</li><li>PHP</li><li>Java</li><li>Python</li></ul>
+        <div class="sec-title reveal"><span class="eyebrow">Skills Matrix</span><h2 id="skills-title">What I Work With</h2><p>Grouped by domain and rated by how I have actually used each one.</p></div>
+        <div class="legend reveal" aria-label="Familiarity tiers">
+          <span><span class="tier t-pro">Proficient</span> Use on my own to build features</span>
+          <span><span class="tier t-fam">Familiar</span> Used in projects with references</span>
+          <span><span class="tier t-lrn">Learning</span> Currently studying</span>
         </div>
-        <div class="skill-group reveal">
-          <h3>Tools &amp; Databases</h3>
-          <ul class="skills"><li>MySQL</li><li>Git &amp; GitHub</li><li>VS Code</li><li>Figma</li><li>OpenCV</li><li>MediaPipe</li></ul>
-        </div>
-        <div class="skill-group reveal">
-          <h3>Soft Skills</h3>
-          <ul class="skills"><li>Teamwork</li><li>Problem Solving</li><li>Communication</li></ul>
+        <div class="matrix">
+          <div class="card reveal">
+            <h3>Languages</h3>
+            <ul class="skill-list">
+              <li>HTML &amp; CSS <span class="tier t-pro">Proficient</span></li>
+              <li>PHP <span class="tier t-pro">Proficient</span></li>
+              <li>JavaScript <span class="tier t-fam">Familiar</span></li>
+              <li>Python <span class="tier t-fam">Familiar</span></li>
+              <li>Java <span class="tier t-lrn">Learning</span></li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <h3>Frameworks &amp; Libraries</h3>
+            <ul class="skill-list">
+              <li>OpenCV <span class="tier t-fam">Familiar</span></li>
+              <li>MediaPipe <span class="tier t-fam">Familiar</span></li>
+              <li>Bootstrap <span class="tier t-fam">Familiar</span></li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <h3>Databases</h3>
+            <ul class="skill-list">
+              <li>MySQL <span class="tier t-pro">Proficient</span></li>
+              <li>phpMyAdmin <span class="tier t-pro">Proficient</span></li>
+            </ul>
+          </div>
+          <div class="card reveal">
+            <h3>Tools</h3>
+            <ul class="skill-list">
+              <li>VS Code <span class="tier t-pro">Proficient</span></li>
+              <li>Git &amp; GitHub <span class="tier t-fam">Familiar</span></li>
+              <li>Figma <span class="tier t-fam">Familiar</span></li>
+              <li>XAMPP <span class="tier t-fam">Familiar</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="alt" aria-labelledby="projects-title">
+    <!-- 3. Two Flagship Project Case Studies -->
+    <section id="case-studies" class="alt" aria-labelledby="cases-title">
       <div class="wrap">
-        <div class="sec-title reveal"><h2 id="projects-title">Featured Projects</h2><div class="bar"></div></div>
-        <ul class="projects">
-          <li class="project reveal">
-            <div class="thumb th1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-2a2 2 0 0 0-4 0"/></svg></div>
-            <div class="p-body">
-              <h3>Hand Tracking</h3>
-              <p>A real-time app that detects hand landmarks from a webcam feed and recognizes gestures for touch-free interaction.</p>
-              <ul class="tech" aria-label="Technologies"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul>
-              <div class="p-links" data-project="hand-tracking">
-                <a class="p-link" data-kind="github" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-                <a class="p-link demo" data-kind="demo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Live Demo</span></a>
+        <div class="sec-title reveal"><span class="eyebrow">Case Studies</span><h2 id="cases-title">Flagship Projects</h2><p>Two academic projects, covering the problem, how I built them, what I did, and how they were tested.</p></div>
+
+        <article class="case reveal" aria-labelledby="cs1">
+          <div class="case-head">
+            <div>
+              <span class="eyebrow">Case Study 01 &middot; Computer Vision</span>
+              <h3 id="cs1">Hand Tracking: Particle Sphere Controller</h3>
+              <p>A real-time app that turns hand gestures from a regular webcam into controls for an interactive 3D particle sphere.</p>
+              <ul class="tech" aria-label="Technologies"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>NumPy</li></ul>
+            </div>
+            <div class="p-links" data-project="hand-tracking">
+              <a class="p-link" data-kind="github" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>View Repository</a>
+              <a class="p-link demo" data-kind="demo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Live Demo</a>
+            </div>
+          </div>
+          <div class="case-grid">
+            <div class="case-block">
+              <h4><span class="num">01</span>The Problem</h4>
+              <p>Most touch-free interfaces need special hardware such as depth cameras or sensors. I wanted to show that an ordinary laptop webcam can provide natural, hands-free control of a visual interface, which is useful for presentations, kiosks, and accessibility.</p>
+            </div>
+            <div class="case-block">
+              <h4><span class="num">02</span>System Architecture &amp; Tech Stack</h4>
+              <ul class="flow" aria-label="Processing pipeline"><li>Webcam frame</li><li><span>OpenCV capture</span></li><li><span>MediaPipe Hands</span></li><li><span>Gesture logic</span></li><li><span>Particle render</span></li></ul>
+              <ul>
+                <li><b>Python</b> for fast prototyping and its strong computer-vision ecosystem.</li>
+                <li><b>MediaPipe Hands</b> returns 21 hand landmarks in real time on a CPU, with no model training needed.</li>
+                <li><b>OpenCV</b> handles camera capture, frame flipping, and drawing the output window.</li>
+              </ul>
+            </div>
+            <div class="case-block">
+              <h4><span class="num">03</span>My Individual Contributions</h4>
+              <ul>
+                <li>Wrote the full capture-to-render pipeline as a single Python script.</li>
+                <li>Mapped landmark distances, such as the thumb-to-index pinch, to sphere size and rotation.</li>
+                <li>Added smoothing between frames to reduce jitter from small hand movements.</li>
+                <li>Documented setup and controls in the repository.</li>
+              </ul>
+            </div>
+            <div class="case-block">
+              <h4><span class="num">04</span>Results &amp; Testing Outcomes</h4>
+              <div class="metrics">
+                <div class="metric"><b><span class="fill">~30</span> FPS</b><span>On a standard laptop webcam</span></div>
+                <div class="metric"><b>21</b><span>Landmarks tracked per hand</span></div>
               </div>
+              <ul>
+                <li>Tested under bright, dim, and backlit room lighting, and at different distances from the camera.</li>
+                <li>Gestures were recognized reliably once the full hand was in frame. Tracking weakened in very low light, which is documented as a known limitation.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" aria-labelledby="cs2">
+          <div class="case-head">
+            <div>
+              <span class="eyebrow">Case Study 02 &middot; Web &amp; Database</span>
+              <h3 id="cs2">QR Attendance System</h3>
+              <p>A web system where students check in by scanning a personal QR code, so instructors get accurate, searchable attendance records without paper sheets.</p>
+              <ul class="tech" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>JavaScript</li><li>HTML5 QR Scanner</li></ul>
+            </div>
+            <div class="p-links" data-project="qr-attendance">
+              <a class="p-link" data-kind="github" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>View Repository</a>
+              <a class="p-link demo" data-kind="demo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Live Demo</a>
+            </div>
+          </div>
+          <div class="case-grid">
+            <div class="case-block">
+              <h4><span class="num">01</span>The Problem</h4>
+              <p>Paper attendance sheets are slow to pass around, easy to falsify for absent classmates, and tedious for instructors to tally at the end of the term. Records were often lost or entered by hand into spreadsheets.</p>
+            </div>
+            <div class="case-block">
+              <h4><span class="num">02</span>System Architecture &amp; Tech Stack</h4>
+              <ul class="flow" aria-label="System flow"><li>Student QR</li><li><span>Browser scanner</span></li><li><span>PHP endpoint</span></li><li><span>MySQL</span></li><li><span>Instructor dashboard</span></li></ul>
+              <ul>
+                <li><b>PHP + MySQL</b> run on the school&apos;s existing XAMPP setup, so there are no hosting costs.</li>
+                <li><b>Browser-based QR scanning</b> works on any laptop or phone camera without installing an app.</li>
+                <li><b>Relational tables</b> for students, classes, and attendance logs make reports easy to query.</li>
+              </ul>
+            </div>
+            <div class="case-block">
+              <h4><span class="num">03</span>My Individual Contributions</h4>
+              <ul>
+                <li>Role: <span class="fill">[e.g. Lead Backend Developer]</span> in a team of <span class="fill">[#]</span>.</li>
+                <li>Designed the database schema and wrote the PHP check-in and duplicate-scan logic.</li>
+                <li>Built the instructor dashboard with date filters and CSV export.</li>
+                <li>Wrote the developer setup guide shown in the Documents section.</li>
+              </ul>
+            </div>
+            <div class="case-block">
+              <h4><span class="num">04</span>Results &amp; Testing Outcomes</h4>
+              <div class="metrics">
+                <div class="metric"><b><span class="fill">~3s</span></b><span>Average check-in per student</span></div>
+                <div class="metric"><b><span class="fill">40</span></b><span>Students in pilot test</span></div>
+              </div>
+              <ul>
+                <li>Functional testing covered valid scans, duplicate scans, unregistered codes, and offline database errors.</li>
+                <li>Duplicate scans within the same session were blocked, so one student could not check in twice.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <h3 class="sub reveal">More Projects</h3>
+        <ul class="more">
+          <li class="reveal">
+            <h4>Face Tracking</h4>
+            <p>Detects and follows faces in live video as a base for recognition features.</p>
+            <ul class="tech" aria-label="Technologies"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul>
+            <div class="p-links" data-project="face-tracking">
+              <a class="p-link" data-kind="github" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="p-link demo" data-kind="demo" target="_blank" rel="noopener noreferrer">Live Demo</a>
             </div>
           </li>
-          <li class="project reveal">
-            <div class="thumb th2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="11" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/></svg></div>
-            <div class="p-body">
-              <h3>Face Tracking</h3>
-              <p>A face detection and tracking program that locates and follows faces in live video for recognition-based features.</p>
-              <ul class="tech" aria-label="Technologies"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul>
-              <div class="p-links" data-project="face-tracking">
-                <a class="p-link" data-kind="github" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-                <a class="p-link demo" data-kind="demo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Live Demo</span></a>
-              </div>
-            </div>
-          </li>
-          <li class="project reveal">
-            <div class="thumb th3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div>
-            <div class="p-body">
-              <h3>QR Attendance System</h3>
-              <p>Students scan a personal QR code to check in, with records saved automatically and viewable by instructors.</p>
-              <ul class="tech" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>QR Scanning</li></ul>
-              <div class="p-links" data-project="qr-attendance">
-                <a class="p-link" data-kind="github" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-                <a class="p-link demo" data-kind="demo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Live Demo</span></a>
-              </div>
-            </div>
-          </li>
-          <li class="project reveal">
-            <div class="thumb th4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div>
-            <div class="p-body">
-              <h3>Inventory Management System</h3>
-              <p>Tracks stock levels, sales, and suppliers, with low-stock alerts to help a small business manage its inventory.</p>
-              <ul class="tech" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>CRUD</li></ul>
-              <div class="p-links" data-project="inventory">
-                <a class="p-link" data-kind="github" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
-                <a class="p-link demo" data-kind="demo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>Live Demo</span></a>
-              </div>
+          <li class="reveal">
+            <h4>Inventory Management System</h4>
+            <p>Tracks stock, sales, and suppliers with low-stock alerts for a small business.</p>
+            <ul class="tech" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>CRUD</li></ul>
+            <div class="p-links" data-project="inventory">
+              <a class="p-link" data-kind="github" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="p-link demo" data-kind="demo" target="_blank" rel="noopener noreferrer">Live Demo</a>
             </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <section id="contact" aria-labelledby="contact-title">
+    <!-- 4. Documentation Artifact -->
+    <section id="documents" aria-labelledby="docs-title">
       <div class="wrap">
-        <div class="sec-title reveal"><h2 id="contact-title">Get In Touch</h2><div class="bar"></div></div>
-        <p class="contact-intro reveal">I&apos;m open to internships, OJT placements, and collaborative projects. Feel free to reach out anytime.</p>
-        <div class="contact-grid">
-          <a href="mailto:elicanajohnrey05@gmail.com" class="contact-card reveal">
-            <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
-            <span><span class="label">Email</span><br /><span class="val">elicanajohnrey05@gmail.com</span></span>
-          </a>
-          <div class="contact-card reveal">
-            <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <span><span class="label">School</span><br /><span class="val">Filamer Christian University</span></span>
+        <div class="sec-title reveal"><span class="eyebrow">Documentation</span><h2 id="docs-title">Technical Writing Samples</h2><p>Documents I wrote for Business Communication in IT.</p></div>
+        <div class="tabs reveal" role="tablist" aria-label="Documents">
+          <button class="tab" role="tab" id="tab-resume" aria-controls="doc-resume" aria-selected="true">Resume</button>
+          <button class="tab" role="tab" id="tab-cover" aria-controls="doc-cover" aria-selected="false" tabindex="-1">Cover Letter</button>
+          <button class="tab" role="tab" id="tab-guide" aria-controls="doc-guide" aria-selected="false" tabindex="-1">Developer Guide</button>
+        </div>
+
+        <div role="tabpanel" id="doc-resume" aria-labelledby="tab-resume" tabindex="0">
+          <div class="doc-bar"><span>Resume, 1 page</span><a href="./JohnRey-Elicana-Resume.pdf" download class="btn">Download PDF</a></div>
+          <div class="doc">
+            <h3>John Rey Elicana</h3>
+            <p class="muted">Aspiring Junior Software Engineer &middot; elicanajohnrey05@gmail.com &middot; github.com/elicanajohnrey05-cloud</p>
+            <h4>Profile</h4>
+            <p>Third-year BS Information Technology student at Filamer Christian University. I build practical software, from computer-vision tools to database-driven web systems, and document my work clearly.</p>
+            <h4>Education</h4>
+            <div class="row"><b>BS Information Technology, Filamer Christian University</b><span class="muted">2024 - Present</span></div>
+            <div class="row"><b>Senior High School, Colegio De La Purisima Conception</b><span class="muted">2022 - 2024</span></div>
+            <h4>Projects</h4>
+            <ul>
+              <li><b>Hand Tracking:</b> gesture-controlled particle sphere using Python, OpenCV, and MediaPipe.</li>
+              <li><b>QR Attendance System:</b> QR-based student check-in with PHP and MySQL.</li>
+              <li><b>Face Tracking:</b> real-time face detection and following.</li>
+              <li><b>Inventory Management System:</b> stock, sales, and supplier tracking with alerts.</li>
+            </ul>
+            <h4>Skills</h4>
+            <p><b>Languages:</b> HTML &amp; CSS, PHP, JavaScript, Python, Java &middot; <b>Libraries:</b> OpenCV, MediaPipe &middot; <b>Databases:</b> MySQL &middot; <b>Tools:</b> Git, VS Code, Figma, XAMPP</p>
           </div>
         </div>
-        <div class="copy-row reveal">
-          <button type="button" class="btn" id="copy">Copy email</button>
-          <span class="copied" id="copied" role="status" aria-live="polite"></span>
+
+        <div role="tabpanel" id="doc-cover" aria-labelledby="tab-cover" tabindex="0" hidden>
+          <div class="doc-bar"><span>Cover Letter, internship application</span></div>
+          <div class="doc">
+            <p class="muted">December 1, 2026</p>
+            <p>Hiring Manager<br /><span class="fill">[Company Name]</span><br /><span class="fill">[Company Address]</span></p>
+            <p>Dear Hiring Manager,</p>
+            <p>I am writing to apply for the Software Development Intern position at <span class="fill">[Company Name]</span>. I am a third-year BS Information Technology student at Filamer Christian University, and I am looking for an OJT placement where I can contribute to real projects while learning from experienced engineers.</p>
+            <p>In my academic projects I have worked across the stack. I built a QR Attendance System in PHP and MySQL that replaced paper sign-in sheets with QR code check-ins and blocked duplicate scans. I also built a real-time hand tracking app in Python with OpenCV and MediaPipe that controls an on-screen particle sphere using only a webcam.</p>
+            <p>Beyond writing code, I care about communicating clearly. I document my projects with setup guides and readable commit histories so teammates can pick up my work quickly. I am comfortable working in teams, asking good questions, and taking feedback.</p>
+            <p>I would welcome the chance to discuss how I can support your team. My portfolio and resume are attached, and I can be reached at elicanajohnrey05@gmail.com. Thank you for your time and consideration.</p>
+            <p>Sincerely,<br /><b>John Rey Elicana</b></p>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="doc-guide" aria-labelledby="tab-guide" tabindex="0" hidden>
+          <div class="doc-bar"><span>Developer Guide / SOP, QR Attendance System</span></div>
+          <div class="doc">
+            <h3>QR Attendance System: Developer Setup Guide</h3>
+            <p class="muted">Version 1.0 &middot; Author: John Rey Elicana</p>
+            <h4>1. Purpose</h4>
+            <p>This guide explains how to install, configure, and run the QR Attendance System on a local machine for development or classroom use.</p>
+            <h4>2. Prerequisites</h4>
+            <ul>
+              <li>XAMPP 8.x (Apache, PHP 8, MySQL/MariaDB)</li>
+              <li>A modern browser with camera access (Chrome or Edge)</li>
+              <li>Git, to clone the repository</li>
+            </ul>
+            <h4>3. Installation Procedure</h4>
+            <ol>
+              <li>Clone the project into the XAMPP web folder:
+                <pre>cd C:\xampp\htdocs
+git clone &lt;repository-url&gt; qr-attendance</pre></li>
+              <li>Start <b>Apache</b> and <b>MySQL</b> from the XAMPP Control Panel.</li>
+              <li>Open <code>http://localhost/phpmyadmin</code>, create a database named <code>qr_attendance</code>, and import <code>database/schema.sql</code>.</li>
+              <li>Copy <code>config.sample.php</code> to <code>config.php</code> and enter your database credentials.</li>
+              <li>Visit <code>http://localhost/qr-attendance</code> and log in with the default instructor account, then change its password.</li>
+            </ol>
+            <h4>4. Daily Operation</h4>
+            <ol>
+              <li>The instructor opens <b>Start Session</b> and selects the class.</li>
+              <li>Students show their QR code to the scanner page. Each valid scan is saved with a timestamp.</li>
+              <li>The instructor ends the session and exports the report as CSV if needed.</li>
+            </ol>
+            <h4>5. Troubleshooting</h4>
+            <table>
+              <thead><tr><th>Issue</th><th>Cause</th><th>Fix</th></tr></thead>
+              <tbody>
+                <tr><td>Camera does not open</td><td>Browser permission denied</td><td>Allow camera access in the site settings and reload.</td></tr>
+                <tr><td>&quot;Database connection failed&quot;</td><td>MySQL stopped or wrong credentials</td><td>Start MySQL in XAMPP and check <code>config.php</code>.</td></tr>
+                <tr><td>&quot;Already checked in&quot;</td><td>Duplicate scan in the same session</td><td>Expected behavior; no action needed.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact Channel -->
+    <section id="contact" class="alt" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="sec-title reveal"><span class="eyebrow">Contact</span><h2 id="contact-title">Let&apos;s Work Together</h2><p>Looking for an intern or OJT trainee who builds and documents? Send me a message and I&apos;ll reply within 24 hours.</p></div>
+        <div class="contact">
+          <div class="contact-side">
+            <a href="mailto:elicanajohnrey05@gmail.com" class="contact-card reveal">
+              <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+              <span><span class="label">Email</span><br /><span class="val">elicanajohnrey05@gmail.com</span></span>
+            </a>
+            <div class="contact-card reveal">
+              <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <span><span class="label">School</span><br /><span class="val">Filamer Christian University</span></span>
+            </div>
+            <a href="./JohnRey-Elicana-Resume.pdf" download class="contact-card reveal">
+              <span class="icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></span>
+              <span><span class="label">Resume</span><br /><span class="val">Download PDF</span></span>
+            </a>
+          </div>
+          <form class="card reveal" id="contact-form" novalidate>
+            <label>Name<input name="name" autocomplete="name" required /></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+            <label>Message<textarea name="message" required></textarea></label>
+            <button type="submit" class="btn primary">Send message</button>
+            <p class="form-note" id="form-status" role="status" aria-live="polite">Opens your email app with the message ready to send.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -309,16 +556,28 @@
   </footer>
 
 <script>
-  // Paste your project URLs here. Leave a value empty ('') to show that button as unavailable.
-  const PROJECT_LINKS = {
-    'hand-tracking':  { github: 'https://github.com/Rpscorpion/particle-sphere-hand-tracking-/blob/main/particle_sphere_hand_tracking.py', demo: '' },
-    'face-tracking':  { github: '', demo: '' },
-    'qr-attendance':  { github: '', demo: '' },
-    'inventory':      { github: '', demo: '' },
+  // Edit your links here. Leave a value empty ('') to show that button as unavailable.
+  const SOCIAL_LINKS = {
+    linkedin: '',
+    github: 'https://github.com/elicanajohnrey05-cloud',
   };
+  const PROJECT_LINKS = {
+    'hand-tracking': { github: 'https://github.com/Rpscorpion/particle-sphere-hand-tracking-/blob/main/particle_sphere_hand_tracking.py', demo: '' },
+    'qr-attendance': { github: '', demo: '' },
+    'face-tracking': { github: '', demo: '' },
+    'inventory':     { github: '', demo: '' },
+  };
+
+  document.querySelectorAll('[data-social]').forEach((a) => {
+    const url = SOCIAL_LINKS[a.dataset.social];
+    const label = a.textContent.trim();
+    if (url) { a.href = url; a.setAttribute('aria-label', `${label} profile (opens in new tab)`); }
+    else { a.setAttribute('aria-disabled', 'true'); a.title = 'Coming soon'; }
+  });
+
   document.querySelectorAll('.p-links').forEach((group) => {
     const links = PROJECT_LINKS[group.dataset.project] || {};
-    const name = group.closest('.p-body').querySelector('h3').textContent;
+    const name = group.closest('article, li').querySelector('h3, h4').textContent;
     group.querySelectorAll('.p-link').forEach((a) => {
       const url = links[a.dataset.kind];
       const label = a.dataset.kind === 'github' ? 'GitHub repository' : 'live demo';
@@ -327,18 +586,46 @@
     });
   });
 
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const selectTab = (tab) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') selectTab(tabs[(i + 1) % tabs.length]);
+      if (e.key === 'ArrowLeft') selectTab(tabs[(i - 1 + tabs.length) % tabs.length]);
+    });
+  });
+
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = data.get('name').trim();
+    const from = data.get('email').trim();
+    const message = data.get('message').trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(from) || !message) {
+      status.textContent = 'Please enter your name, a valid email, and a message.';
+      return;
+    }
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${from}`);
+    window.location.href = `mailto:elicanajohnrey05@gmail.com?subject=${subject}&body=${body}`;
+    status.textContent = 'Opening your email app...';
+  });
+
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-  const email = 'elicanajohnrey05@gmail.com';
-  const copied = document.getElementById('copied');
-  document.getElementById('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(email); copied.textContent = 'Copied!'; }
-    catch { copied.textContent = email; }
-    setTimeout(() => { copied.textContent = ''; }, 2000);
-  });
 </script>
 </body>
 </html>
